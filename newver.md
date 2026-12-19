@@ -1,3 +1,17 @@
+版本更新日志 - 2026-12-18,版本:v2.11
+1、买卖信息改为只显示本轮：
+    # 买卖信息（只显示本轮：按成交时间 >= 本轮起始时刻过滤 trade_history）
+        cutoff_at = getattr(self, '_round_start_at', None)
+        cutoff = cutoff_at.isoformat() if isinstance(cutoff_at, datetime) else ''
+
+2、腾讯元器停止运营，修改腾讯-幻银bot为通用模型，指向deepseek格式
+    #"yuanqi": "/agent/chat/completions"
+    "yuanqi": "/chat/completions"
+
+    elif self.model_type == "yuanqi":
+        #return await self._call_yuanqi(prompt, system_prompt)
+        return await self._call_deepseek(prompt, system_prompt) #腾讯元器关停，改为deepseek格式
+
 版本更新日志 - 2026-11-08,版本:v2.10
 
 1、_execute_signal 的 SELL 以及execute_direct_trade 里 SELL 分支里添加 ：模型账持仓扣除当天买入冻结（T+1 不可卖）
